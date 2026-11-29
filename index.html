@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mauricio Camarena Vergara | Portafolio Académico por 4 Ejes · UNACHI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografía Inter y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- PDF.js desde CDN para renderizar archivos PDF en el visor modal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- JSZip para leer el contenido interno de archivos .pptx / .docx / .xlsx en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.2s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060b14;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .grid-bg {
+      background-size: 46px 46px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 184, 0.045) 1px, transparent 1px);
+    }
+
+    .dropzone-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.1) !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #070d19;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="grid-bg antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-400 to-emerald-400 flex items-center justify-center font-mono font-bold text-slate-950 text-sm shrink-0 shadow-md shadow-cyan-500/20">
+          MCV
+        </div>
+        <div class="leading-tight truncate">
+          <span class="block font-bold text-sm sm:text-base text-white truncate">Mauricio Camarena Vergara</span>
+          <span class="block text-[11px] font-mono text-cyan-400 truncate">Gestión de la Información · UNACHI</span>
+        </div>
+      </a>
+
+      <!-- Navegación rápida a los 4 ejes y parciales -->
+      <nav aria-label="Navegación rápida a los 4 ejes y parciales" class="hidden md:flex items-center gap-1.5">
+        <a href="#eje-1" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/75 transition-colors">Eje 1</a>
+        <a href="#eje-2" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/75 transition-colors">Eje 2</a>
+        <a href="#eje-3" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/75 transition-colors">Eje 3</a>
+        <a href="#eje-4" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/75 transition-colors">Eje 4</a>
+        <a href="#parciales" class="px-3 py-1.5 rounded-xl text-xs font-medium text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 border border-amber-400/25 transition-colors">Parciales 1 y 2</a>
+      </nav>
+
+      <!-- Contador de recursos configurados / adjuntos -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="header-doc-counter" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-xs font-mono text-cyan-300 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="header-doc-count-text">0 / 12 listos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de acceso rápido en móviles -->
+    <div class="md:hidden border-t border-slate-800/70 bg-slate-950/75 px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto">
+      <a href="#eje-1" class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-900 text-cyan-300 border border-slate-800 shrink-0">Eje 1</a>
+      <a href="#eje-2" class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-900 text-indigo-300 border border-slate-800 shrink-0">Eje 2</a>
+      <a href="#eje-3" class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-900 text-emerald-300 border border-slate-800 shrink-0">Eje 3</a>
+      <a href="#eje-4" class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-900 text-amber-300 border border-slate-800 shrink-0">Eje 4</a>
+      <a href="#parciales" class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-900 text-amber-300 border border-amber-400/30 shrink-0">Parciales</a>
+    </div>
+  </header>
+
+  <main id="inicio" class="py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- Portada y Resumen General -->
+      <section class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-800/90 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-4 max-w-3xl">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs font-mono">
+              <span>Licenciatura en Gestión de la Información</span>
+              <span>·</span>
+              <span>UNACHI · Chiriquí, Panamá</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              Portafolio Académico por <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">4 Ejes</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Espacio organizado para <strong class="text-white">Mauricio Camarena Vergara</strong> en la <strong class="text-white">Universidad Autónoma de Chiriquí (UNACHI)</strong>. Los enlaces apuntan directamente a la carpeta <code class="text-xs font-mono text-cyan-200">./Archivos/</code> en GitHub para cada <strong class="text-cyan-300">Presentación</strong>, <strong class="text-emerald-300">Actividades desarrolladas</strong> y las <strong class="text-amber-300">Capturas y Documentos de los Parciales 1 y 2</strong>, sin depender de un archivo <code class="text-xs font-mono text-amber-200">.json</code> de respaldo.
+            </p>
+          </div>
+
+          <!-- Panel de estado de recursos -->
+          <div class="w-full lg:w-80 rounded-2xl bg-slate-950/85 border border-slate-800 p-5 space-y-4 shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Recursos Enlazados</span>
+              <span id="summary-percentage" class="text-xs font-mono font-semibold text-emerald-400">0%</span>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="summary-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                <span class="block text-[10px] font-mono text-slate-400">Present.</span>
+                <span id="summary-pres-count" class="text-base font-bold text-cyan-300 font-mono">0 / 4</span>
+              </div>
+              <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                <span class="block text-[10px] font-mono text-slate-400">Activid.</span>
+                <span id="summary-act-count" class="text-base font-bold text-emerald-300 font-mono">0 / 4</span>
+              </div>
+              <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+                <span class="block text-[10px] font-mono text-slate-400">Parciales</span>
+                <span id="summary-exam-count" class="text-base font-bold text-amber-300 font-mono">0 / 4</span>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800/80 pt-3">
+              Los recursos apuntan a <span class="font-mono text-slate-300">./Archivos/</span>. Si tu archivo tiene extensión (<span class="font-mono text-slate-300">.pdf</span>, <span class="font-mono text-slate-300">.pptx</span>, <span class="font-mono text-slate-300">.docx</span>, <span class="font-mono text-slate-300">.png</span>, etc.) en el repositorio, puedes ajustar la extensión en <span class="font-mono text-slate-300">FIXED_RESOURCE_LINKS</span> si hace falta.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contenedor dinámico de los 4 Ejes -->
+      <div id="axes-container" class="space-y-10">
+        <!-- Renderizado por JavaScript -->
+      </div>
+
+      <!-- Sección Final: 2 Tarjetas Interactivas para Capturas y Documentos de Parciales 1 y 2 -->
+      <section id="parciales" class="glass-panel rounded-3xl p-6 sm:p-8 border border-amber-400/25 space-y-6 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              EVIDENCIAS DE EVALUACIONES
+            </span>
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+              Parciales 1 y 2
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+              Dos tarjetas para abrir la <strong class="text-amber-300">captura</strong> y el <strong class="text-cyan-300">documento</strong> del <strong class="text-white">Parcial 1</strong> y del <strong class="text-white">Parcial 2</strong> desde la carpeta <code class="text-xs font-mono text-amber-200">./Archivos/</code>.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-slate-400 shrink-0">Captura + Documento por Parcial</span>
+        </div>
+
+        <div id="exams-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Renderizado por JavaScript -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-slate-800/80 py-8 bg-slate-950/90 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>
+        <strong class="text-slate-200">Mauricio Camarena Vergara</strong> · Licenciatura en Gestión de la Información · <span class="text-cyan-400">UNACHI</span> · Chiriquí, Panamá
+      </div>
+      <div class="font-mono text-slate-500">
+        4 Ejes + Capturas y Documentos de Parciales 1 y 2 · Carpeta ./Archivos/
+      </div>
+    </div>
+  </footer>
+
+  <!-- Visor Modal Interactivo de Documento / Captura -->
+  <div id="viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="viewer-modal-title">
+    <div class="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden animate-fade-in">
+
+      <!-- Cabecera del visor -->
+      <div class="flex items-start justify-between gap-4 p-4 sm:p-5 border-b border-slate-800 bg-slate-900">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="viewer-axis-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/25"></span>
+            <span id="viewer-slot-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-400/25"></span>
+            <span id="viewer-meta-badge" class="text-[11px] font-mono text-slate-400 truncate max-w-md"></span>
+          </div>
+          <h3 id="viewer-modal-title" class="text-lg sm:text-xl font-bold text-white truncate"></h3>
+        </div>
+
+        <button id="close-viewer-btn" type="button" aria-label="Cerrar visor" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pestañas del visor: Vista previa directa vs Información y Texto/Datos -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 pt-3 border-b border-slate-800/80 bg-slate-900/90">
+        <div class="flex items-center gap-2">
+          <button id="tab-preview-btn" type="button" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-950 text-cyan-300 border-t border-x border-slate-700/80">
+            Vista previa directa
+          </button>
+          <button id="tab-details-btn" type="button" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-colors">
+            Información y contenido extraído
+          </button>
+        </div>
+
+        <div id="pdf-toolbar" class="hidden items-center gap-2 pb-1.5">
+          <button id="pdf-prev-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 disabled:opacity-40">
+            ← Ant.
+          </button>
+          <span id="pdf-page-indicator" class="text-xs font-mono text-slate-300 px-1">Pág. 1 / 1</span>
+          <button id="pdf-next-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 disabled:opacity-40">
+            Sig. →
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuerpo del visor -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-950/80">
+        <div id="viewer-preview-panel" class="min-h-[340px] flex flex-col items-center justify-center">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <div id="viewer-details-panel" class="hidden space-y-5 max-w-4xl mx-auto">
+          <!-- Metadatos y extracción de texto -->
+        </div>
+      </div>
+
+      <!-- Barra inferior de acciones del archivo -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-t border-slate-800 bg-slate-900">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="viewer-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition-colors">
+            Abrir enlace en pestaña nueva ↗
+          </a>
+
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+            Probar otro archivo local
+            <input id="viewer-replace-input" type="file" class="hidden" />
+          </label>
+        </div>
+
+        <button id="viewer-close-footer-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-white transition-colors">
+          Cerrar visor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast no bloqueante -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 border border-cyan-400/40 text-xs sm:text-sm text-white shadow-2xl">
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ENLACES DIRECTOS A LA CARPETA "Archivos" DEL REPOSITORIO EN GITHUB
+    // Orden solicitado por eje:
+    // 1. PRESENTA_EJE_1
+    // 2. Actividades_eje_1
+    // 3. Eje_temático_2_con_actividades
+    // 4. Actividades_eje_2
+    // 5. Eje_3_Admon_de_TI
+    // 6. Actividades_Eje_3_Con_Cen_Comp
+    // 7. Eje_4_Seguridad_en_los_Centros_de_Cómputo
+    // 8. Desarrollo_de_Actividades_Eje_Temático_4
+    // Parciales: parcial1, Modernización_de_TI_Distribuciones_del_Istmo,
+    //            Adquisición_de_Impresoras_Caso_4
+    // (Agrega la extensión real si tu archivo en GitHub la incluye, ej. .pdf / .pptx / .png)
+    // =========================================================================
+    const FIXED_RESOURCE_LINKS = {
+      'eje-1__presentation': {
+        label: 'PRESENTA_EJE_1',
+        url: './Archivos/PRESENTA_EJE_1.pdf'
+      },
+      'eje-1__activities': {
+        label: 'Actividades_eje_1',
+        url: './Archivos/Actividades_eje_1.pdf'
+      },
+      'eje-2__presentation': {
+        label: 'Eje_temático_2_con_actividades',
+        url: './Archivos/Eje_temático_2_con_actividades.pdf'
+      },
+      'eje-2__activities': {
+        label: 'Actividades_eje_2',
+        url: './Archivos/Actividades_eje_2.pdf'
+      },
+      'eje-3__presentation': {
+        label: 'Eje_3_Admon_de_TI',
+        url: './Archivos/Eje_3_Admon_de_TI.pdf'
+      },
+      'eje-3__activities': {
+        label: 'Actividades_Eje_3_Con_Cen_Comp',
+        url: './Archivos/Actividades_Eje_3_Con_Cen_Comp.pdf'
+      },
+      'eje-4__presentation': {
+        label: 'Eje_4_Seguridad_en_los_Centros_de_Cómputo',
+        url: './Archivos/Eje_4_Seguridad_en_los_Centros_de_Cómputo.pdf'
+      },
+      'eje-4__activities': {
+        label: 'Desarrollo_de_Actividades_Eje_Temático_4',
+        url: './Archivos/Desarrollo_de_Actividades_Eje_Temático_4.pdf'
+      },
+      'parcial-1__capture': {
+        label: 'parcial1',
+        url: './Archivos/parcial1.jpg'
+      },
+      'parcial-1__exam_doc': {
+        label: 'Modernización_de_TI_Distribuciones_del_Istmo',
+        url: './Archivos/Modernización_de_TI_Distribuciones_del_Istmo.pdf'
+      },
+      'parcial-2__capture': {
+        label: 'parcial2',
+        url: ''
+      },
+      'parcial-2__exam_doc': {
+        label: 'Adquisición_de_Impresoras_Caso_4',
+        url: './Archivos/Adquisición_de_Impresoras_Caso_4.pdf'
+      }
+    };
+
+    // Configuración de PDF.js worker
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const AXES_META = [
+      {
+        id: 'eje-1',
+        number: 1,
+        code: 'EJE 01 · EJE 1_2',
+        accent: 'cyan',
+        title: 'Administración y Gobernabilidad de un Centro de TI',
+        subtitle: 'Fundamentos de administración, alineación estratégica, marco normativo, organización y gestión de servicios/riesgos',
+        intro:
+          'Este eje aborda la administración y gobernabilidad de un centro de TI a partir de la planificación, organización, dirección y control de recursos tecnológicos para cumplir objetivos institucionales con eficacia y cumplimiento normativo (leyes de teletrabajo, comercio electrónico, firmas digitales, protección de datos, ciberseguridad y gobierno electrónico). Integra la gobernanza (evaluar, dirigir y monitorear decisiones y riesgos), la gestión operativa (mesa de ayuda, redes, aplicaciones, bases de datos, respaldos y continuidad), la estructura organizacional con roles y matrices RACI, la ética profesional ante información confidencial y el análisis comparativo de nube, inteligencia artificial y virtualización en casos prácticos institucionales.',
+        highlights: [
+          'Proceso administrativo, alineación TI-institución y marco legal',
+          'Gobernabilidad vs. gestión, organigrama, perfiles y matriz RACI',
+          'Ética en soporte, seguridad/incidentes y decisión Nube/IA/Virtualización'
+        ],
+        suggestedPresentation: 'PRESENTA_EJE_1',
+        suggestedActivities: 'Actividades_eje_1'
+      },
+      {
+        id: 'eje-2',
+        number: 2,
+        code: 'EJE 02',
+        accent: 'indigo',
+        title: 'Adquisición de Software: Selección, Criterios y Decisiones Responsables',
+        subtitle: 'Proceso de adquisición, TCO, clasificación y compatibilidad de software, riesgo de cadena de suministro y matriz ponderada (Docente: Olinda Aguirre)',
+        intro:
+          'Este eje aborda la adquisición de software como una decisión de negocio y de riesgo —no solo una cotización— que abarca necesidad, requisitos funcionales y no funcionales, alternativas, evaluación mediante matriz ponderada, contratación y ciclo de vida. Incluye el análisis de proveedores y SLA, el Costo Total de Propiedad (TCO), la clasificación del software (sistema, aplicativo, usuario final, propietario/comercial, libre/código abierto, freeware y SaaS), la compatibilidad con sistemas operativos, el software autorizado, los riesgos de la cadena de suministro y las actividades 1 a 4 (preguntas de análisis, licitación en Panamá Compra, matriz de selección con recomendación ejecutiva e investigación de criterios técnicos, económicos y legales).',
+        highlights: [
+          'Mapa de adquisición (1. Necesidad a 6. Ciclo de vida), TCO y matriz ponderada',
+          'Proveedor/SLA, clasificación, compatibilidad SO, software autorizado y cadena de suministro',
+          'Actividades 1–4: análisis, licitación en Panamá Compra, matriz de selección y licencias/garantías'
+        ],
+        suggestedPresentation: 'Eje_temático_2_con_actividades',
+        suggestedActivities: 'Actividades_eje_2'
+      },
+      {
+        id: 'eje-3',
+        number: 3,
+        code: 'EJE 03',
+        accent: 'emerald',
+        title: 'Control en un Centro de Cómputo',
+        subtitle: 'Estándares, control de procesamiento y calidad, métricas de tiempo/costos/recursos, control interno y externo (NIST SP 800-53 y COBIT)',
+        intro:
+          'Este eje se centra en las políticas, procedimientos y verificaciones que aseguran que los servicios de un centro de cómputo funcionen de forma confiable, segura y eficiente. Comprende las seis categorías de estándares (organizacionales, técnicos, seguridad, calidad, operación y cumplimiento), las cinco etapas del control de procesamiento (autorización, programación, validación, registro y seguimiento), los cinco criterios de calidad (exactitud, integridad, oportunidad, disponibilidad y trazabilidad), el control de indicadores, presupuesto, capacidad, productividad y SLA, los controles internos y externos (auditoría, certificación, regulación y evaluación independiente) con apoyo en NIST SP 800-53 y COBIT, además de la actividad integradora y los casos de los módulos 1 a 4.',
+        highlights: [
+          '6 categorías de estándares, 5 etapas de procesamiento y 5 criterios de calidad',
+          'Indicadores, presupuesto, capacidad, productividad, SLA y control interno/externo (NIST / COBIT)',
+          'Actividad integradora y casos de Módulos 1–4 (Banco Nova, Logística Express, Univ. Futuro, ShopGlobal)'
+        ],
+        suggestedPresentation: 'Eje_3_Admon_de_TI',
+        suggestedActivities: 'Actividades_Eje_3_Con_Cen_Comp'
+      },
+      {
+        id: 'eje-4',
+        number: 4,
+        code: 'EJE 04',
+        accent: 'amber',
+        title: 'Seguridad en los Centros de Cómputo: Infraestructura y Continuidad Operativa',
+        subtitle: 'Protección integral, controles físicos, gestión de riesgos y retos prácticos',
+        intro:
+          'Este eje aborda la seguridad en los centros de cómputo desde la protección integral de la infraestructura y la continuidad operativa, articulando los cuatro pilares de protección (seguridad física, seguridad lógica, administrativa y comunicaciones), los aspectos administrativos y técnicos, los controles físicos y de acceso, la regla de costo-beneficio (Costo ≤ Valor), la clasificación de instalaciones según nivel de riesgo, el control de riesgos y el plan de contingencia ante desastres junto con los retos colaborativos de los bloques 1 y 2.',
+        highlights: [
+          '4 pilares de protección, aspectos administrativos/técnicos y regla Costo ≤ Valor',
+          'Seguridad física, control de acceso, clasificación de instalaciones y gestión de riesgos',
+          'Plan de contingencia y retos colaborativos (Bloques 1 y 2)'
+        ],
+        suggestedPresentation: 'Eje_4_Seguridad_en_los_Centros_de_Cómputo',
+        suggestedActivities: 'Desarrollo_de_Actividades_Eje_Temático_4'
+      }
+    ];
+
+    const EXAMS_META = [
+      {
+        id: 'parcial-1',
+        number: 1,
+        code: 'PARCIAL 01',
+        title: 'Parcial 1 · Captura y Documento',
+        description: 'Captura (parcial1) y documento (Modernización_de_TI_Distribuciones_del_Istmo) enlazados desde ./Archivos/.',
+        suggestedCapture: 'parcial1',
+        suggestedDocument: 'Modernización_de_TI_Distribuciones_del_Istmo'
+      },
+      {
+        id: 'parcial-2',
+        number: 2,
+        code: 'PARCIAL 02',
+        title: 'Parcial 2 · Captura y Documento',
+        description: 'Evidencia (Adquisición_de_Impresoras_Caso_4) y documento del Parcial 2 enlazados desde ./Archivos/.',
+        suggestedCapture: 'Adquisición_de_Impresoras_Caso_4',
+        suggestedDocument: 'Documento Parcial 2'
+      }
+    ];
+
+    // Archivos temporales cargados en memoria durante la sesión actual
+    const temporarySessionFiles = {};
+
+    // Estado del visor modal
+    let currentViewerState = null;
+    let activeViewerTab = 'preview';
+
+    // Referencias DOM
+    const axesContainer = document.getElementById('axes-container');
+    const examsContainer = document.getElementById('exams-container');
+    const headerDocCountText = document.getElementById('header-doc-count-text');
+    const summaryPercentage = document.getElementById('summary-percentage');
+    const summaryProgressBar = document.getElementById('summary-progress-bar');
+    const summaryPresCount = document.getElementById('summary-pres-count');
+    const summaryActCount = document.getElementById('summary-act-count');
+    const summaryExamCount = document.getElementById('summary-exam-count');
+
+    const viewerModal = document.getElementById('viewer-modal');
+    const viewerAxisBadge = document.getElementById('viewer-axis-badge');
+    const viewerSlotBadge = document.getElementById('viewer-slot-badge');
+    const viewerMetaBadge = document.getElementById('viewer-meta-badge');
+    const viewerModalTitle = document.getElementById('viewer-modal-title');
+    const viewerPreviewPanel = document.getElementById('viewer-preview-panel');
+    const viewerDetailsPanel = document.getElementById('viewer-details-panel');
+    const tabPreviewBtn = document.getElementById('tab-preview-btn');
+    const tabDetailsBtn = document.getElementById('tab-details-btn');
+    const pdfToolbar = document.getElementById('pdf-toolbar');
+    const pdfPrevBtn = document.getElementById('pdf-prev-btn');
+    const pdfNextBtn = document.getElementById('pdf-next-btn');
+    const pdfPageIndicator = document.getElementById('pdf-page-indicator');
+    const viewerExternalLink = document.getElementById('viewer-external-link');
+    const viewerReplaceInput = document.getElementById('viewer-replace-input');
+
+    const toastBox = document.getElementById('toast-box');
+    const toastText = document.getElementById('toast-text');
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toastBox.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastBox.classList.add('hidden');
+      }, 3200);
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return '—';
+      if (bytes === 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      const value = bytes / Math.pow(1024, i);
+      return `${value >= 10 || i === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[i]}`;
+    }
+
+    function getSlotKey(parentId, slot) {
+      return `${parentId}__${slot}`;
+    }
+
+    function getResourceInfo(slotId, fallbackLabel) {
+      if (temporarySessionFiles[slotId]) {
+        const temp = temporarySessionFiles[slotId];
+        return {
+          hasResource: true,
+          sourceType: 'local_file',
+          name: temp.file.name,
+          url: temp.objectUrl,
+          blob: temp.file,
+          size: temp.file.size,
+          type: temp.file.type
+        };
+      }
+      const cfg = FIXED_RESOURCE_LINKS[slotId];
+      const cleanUrl = cfg && typeof cfg.url === 'string' ? cfg.url.trim() : '';
+      if (cleanUrl) {
+        const inferredName = cleanUrl.split('/').pop().split('?')[0] || cfg.label || fallbackLabel;
+        return {
+          hasResource: true,
+          sourceType: 'fixed_url',
+          name: cfg.label || inferredName,
+          fileName: inferredName,
+          url: cleanUrl,
+          blob: null,
+          size: null,
+          type: ''
+        };
+      }
+      return {
+        hasResource: false,
+        sourceType: 'none',
+        name: fallbackLabel,
+        fileName: fallbackLabel,
+        url: '',
+        blob: null,
+        size: null,
+        type: ''
+      };
+    }
+
+    function getAccentClasses(accent) {
+      switch (accent) {
+        case 'indigo':
+          return {
+            badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/25',
+            dot: 'bg-indigo-400',
+            border: 'hover:border-indigo-400/40',
+            text: 'text-indigo-300'
+          };
+        case 'emerald':
+          return {
+            badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25',
+            dot: 'bg-emerald-400',
+            border: 'hover:border-emerald-400/40',
+            text: 'text-emerald-300'
+          };
+        case 'amber':
+          return {
+            badge: 'bg-amber-500/15 text-amber-300 border-amber-400/25',
+            dot: 'bg-amber-400',
+            border: 'hover:border-amber-400/40',
+            text: 'text-amber-300'
+          };
+        default:
+          return {
+            badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/25',
+            dot: 'bg-cyan-400',
+            border: 'hover:border-cyan-400/40',
+            text: 'text-cyan-300'
+          };
+      }
+    }
+
+    function updateCounters() {
+      const totalSlots = AXES_META.length * 2 + EXAMS_META.length * 2;
+      let presCount = 0;
+      let actCount = 0;
+      let examCount = 0;
+
+      for (const axis of AXES_META) {
+        if (getResourceInfo(getSlotKey(axis.id, 'presentation'), '').hasResource) presCount++;
+        if (getResourceInfo(getSlotKey(axis.id, 'activities'), '').hasResource) actCount++;
+      }
+      for (const exam of EXAMS_META) {
+        if (getResourceInfo(getSlotKey(exam.id, 'capture'), '').hasResource) examCount++;
+        if (getResourceInfo(getSlotKey(exam.id, 'exam_doc'), '').hasResource) examCount++;
+      }
+
+      const totalReady = presCount + actCount + examCount;
+      const pct = totalSlots > 0 ? Math.round((totalReady / totalSlots) * 100) : 0;
+
+      headerDocCountText.textContent = `${totalReady} / ${totalSlots} listos`;
+      summaryPercentage.textContent = `${pct}%`;
+      summaryProgressBar.style.width = `${pct}%`;
+      summaryPresCount.textContent = `${presCount} / ${AXES_META.length}`;
+      summaryActCount.textContent = `${actCount} / ${AXES_META.length}`;
+      summaryExamCount.textContent = `${examCount} / ${EXAMS_META.length * 2}`;
+    }
+
+    function renderAxisSlotCard(axis, slotType) {
+      const isPresentation = slotType === 'presentation';
+      const label = isPresentation ? 'Presentación' : 'Actividades desarrolladas';
+      const hint = isPresentation ? axis.suggestedPresentation : axis.suggestedActivities;
+      const slotId = getSlotKey(axis.id, slotType);
+      const res = getResourceInfo(slotId, label);
+      const inputId = `local-file-${slotId}`;
+
+      const accentColorClass = isPresentation
+        ? 'text-cyan-300 border-cyan-400/25 bg-cyan-500/10'
+        : 'text-emerald-300 border-emerald-400/25 bg-emerald-500/10';
+
+      if (res.hasResource) {
+        return `
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-700/90 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${accentColorClass}">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  ${escapeHtml(label)}
+                </span>
+                <span class="text-[11px] font-mono text-emerald-400">${res.sourceType === 'local_file' ? 'Archivo local' : 'Enlace listo'}</span>
+              </div>
+
+              <button type="button" data-open-slot="${escapeHtml(slotId)}" class="open-slot-btn group text-left w-full rounded-xl p-2.5 -mx-2.5 hover:bg-slate-900/90 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400/50">
+                <span class="block text-sm sm:text-base font-bold text-cyan-300 group-hover:text-cyan-200 underline decoration-cyan-400/40 group-hover:decoration-cyan-300 underline-offset-4 break-all">
+                  ${escapeHtml(res.name)}
+                </span>
+                <span class="mt-1.5 block text-[11px] font-mono text-slate-400 truncate">
+                  ${escapeHtml(res.sourceType === 'local_file' ? formatBytes(res.size) : res.url)}
+                </span>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" data-open-slot="${escapeHtml(slotId)}" class="open-slot-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-400/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/30 transition-colors">
+                  Ver en visor
+                </button>
+                <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                  Abrir enlace ↗
+                </a>
+              </div>
+
+              <label for="${escapeHtml(inputId)}" class="cursor-pointer px-2.5 py-1.5 rounded-xl text-[11px] font-mono text-slate-400 hover:text-cyan-300 transition-colors">
+                Probar archivo
+              </label>
+              <input id="${escapeHtml(inputId)}" data-slot-id="${escapeHtml(slotId)}" type="file" class="hidden temp-file-input" />
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-2xl bg-slate-950/70 border border-dashed border-slate-700/90 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${accentColorClass}">
+                ${escapeHtml(label)}
+              </span>
+              <span class="text-[11px] font-mono text-amber-300/80">Configurar en código</span>
+            </div>
+
+            <p class="text-xs text-slate-400 leading-relaxed pt-1">
+              Archivo sugerido: <span class="text-slate-200 font-medium">${escapeHtml(hint)}</span>.
+            </p>
+            <p class="text-[11px] font-mono text-slate-500 truncate">
+              Clave: FIXED_RESOURCE_LINKS['${escapeHtml(slotId)}'].url
+            </p>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between gap-2">
+            <label for="${escapeHtml(inputId)}" class="cursor-pointer px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+              Probar archivo local
+            </label>
+            <input id="${escapeHtml(inputId)}" data-slot-id="${escapeHtml(slotId)}" type="file" class="hidden temp-file-input" />
+          </div>
+        </div>
+      `;
+    }
+
+    function isImageUrlOrFile(res) {
+      if (!res || !res.hasResource) return false;
+      if (res.type && res.type.startsWith('image/')) return true;
+      const candidate = (res.fileName || res.url || '').toLowerCase();
+      return /\.(png|jpe?g|gif|webp|svg|bmp)(\?.*)?$/i.test(candidate);
+    }
+
+    function renderExamCaptureSubSlot(exam) {
+      const slotType = 'capture';
+      const slotId = getSlotKey(exam.id, slotType);
+      const res = getResourceInfo(slotId, `Captura ${exam.code}`);
+      const inputId = `local-file-${slotId}`;
+      const showImgThumb = res.hasResource && isImageUrlOrFile(res);
+
+      if (res.hasResource) {
+        return `
+          <div class="rounded-xl bg-slate-900/90 border border-amber-400/30 p-3.5 flex flex-col justify-between gap-3 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                  1. Captura
+                </span>
+                <span class="text-[10px] font-mono text-emerald-400">${res.sourceType === 'local_file' ? 'Local' : 'Enlace'}</span>
+              </div>
+
+              <button type="button" data-open-slot="${escapeHtml(slotId)}" class="open-slot-btn group block w-full text-left rounded-lg overflow-hidden border border-slate-800 hover:border-amber-400/50 bg-slate-950 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/50">
+                ${
+                  showImgThumb
+                    ? `
+                      <div class="relative aspect-video w-full bg-slate-950 overflow-hidden flex items-center justify-center">
+                        <img src="${escapeHtml(res.url)}" alt="${escapeHtml(res.name)}" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-200" />
+                      </div>
+                    `
+                    : `
+                      <div class="p-3 flex items-center justify-between gap-2">
+                        <span class="text-xs font-mono text-amber-300">Abrir en visor</span>
+                        <span class="text-xs font-mono text-slate-400">Ver ↗</span>
+                      </div>
+                    `
+                }
+                <div class="p-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-amber-300 group-hover:text-amber-200 underline decoration-amber-400/40 underline-offset-4 truncate">
+                    ${escapeHtml(res.name)}
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-open-slot="${escapeHtml(slotId)}" class="open-slot-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/35 transition-colors">
+                  Ver
+                </button>
+                <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                  Enlace ↗
+                </a>
+              </div>
+              <label for="${escapeHtml(inputId)}" class="cursor-pointer text-[10px] font-mono text-slate-400 hover:text-amber-300">
+                Probar local
+              </label>
+              <input id="${escapeHtml(inputId)}" data-slot-id="${escapeHtml(slotId)}" type="file" accept="image/*,.pdf" class="hidden temp-file-input" />
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-xl bg-slate-900/60 border border-dashed border-amber-400/35 p-3.5 flex flex-col justify-between gap-3 transition-all">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                1. Captura
+              </span>
+              <span class="text-[10px] font-mono text-amber-300/80">Configurar URL</span>
+            </div>
+            <p class="text-xs text-slate-300">Captura del parcial (${escapeHtml(exam.suggestedCapture)}).</p>
+            <p class="text-[10px] font-mono text-slate-500 truncate">FIXED_RESOURCE_LINKS['${escapeHtml(slotId)}']</p>
+          </div>
+
+          <div>
+            <label for="${escapeHtml(inputId)}" class="cursor-pointer w-full inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+              Probar captura local
+            </label>
+            <input id="${escapeHtml(inputId)}" data-slot-id="${escapeHtml(slotId)}" type="file" accept="image/*,.pdf" class="hidden temp-file-input" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamDocumentSubSlot(exam) {
+      const slotType = 'exam_doc';
+      const slotId = getSlotKey(exam.id, slotType);
+      const res = getResourceInfo(slotId, `Documento ${exam.code}`);
+      const inputId = `local-file-${slotId}`;
+
+      if (res.hasResource) {
+        return `
+          <div class="rounded-xl bg-slate-900/90 border border-cyan-400/30 p-3.5 flex flex-col justify-between gap-3 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                  2. Documento
+                </span>
+                <span class="text-[10px] font-mono text-emerald-400">${res.sourceType === 'local_file' ? 'Local' : 'Enlace'}</span>
+              </div>
+
+              <button type="button" data-open-slot="${escapeHtml(slotId)}" class="open-slot-btn group text-left w-full rounded-lg p-2.5 bg-slate-950 border border-slate-800 hover:border-cyan-400/50 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400/50">
+                <span class="block text-xs sm:text-sm font-bold text-cyan-300 group-hover:text-cyan-200 underline decoration-cyan-400/40 underline-offset-4 break-all">
+                  ${escapeHtml(res.name)}
+                </span>
+                <span class="mt-1 block text-[10px] font-mono text-slate-400 truncate">
+                  ${escapeHtml(res.sourceType === 'local_file' ? formatBytes(res.size) : res.url)}
+                </span>
+              </button>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-open-slot="${escapeHtml(slotId)}" class="open-slot-btn px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-400/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/35 transition-colors">
+                  Ver
+                </button>
+                <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                  Enlace ↗
+                </a>
+              </div>
+              <label for="${escapeHtml(inputId)}" class="cursor-pointer text-[10px] font-mono text-slate-400 hover:text-cyan-300">
+                Probar local
+              </label>
+              <input id="${escapeHtml(inputId)}" data-slot-id="${escapeHtml(slotId)}" type="file" class="hidden temp-file-input" />
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-xl bg-slate-900/60 border border-dashed border-cyan-400/35 p-3.5 flex flex-col justify-between gap-3 transition-all">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                2. Documento
+              </span>
+              <span class="text-[10px] font-mono text-amber-300/80">Configurar URL</span>
+            </div>
+            <p class="text-xs text-slate-300">Documento del parcial (${escapeHtml(exam.suggestedDocument)}).</p>
+            <p class="text-[10px] font-mono text-slate-500 truncate">FIXED_RESOURCE_LINKS['${escapeHtml(slotId)}']</p>
+          </div>
+
+          <div>
+            <label for="${escapeHtml(inputId)}" class="cursor-pointer w-full inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+              Probar documento local
+            </label>
+            <input id="${escapeHtml(inputId)}" data-slot-id="${escapeHtml(slotId)}" type="file" class="hidden temp-file-input" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamCard(exam) {
+      const capReady = getResourceInfo(getSlotKey(exam.id, 'capture'), '').hasResource;
+      const docReady = getResourceInfo(getSlotKey(exam.id, 'exam_doc'), '').hasResource;
+      const readyCount = (capReady ? 1 : 0) + (docReady ? 1 : 0);
+
+      return `
+        <div class="rounded-2xl bg-slate-950/90 border border-amber-400/30 hover:border-amber-400/60 p-5 flex flex-col justify-between gap-4 transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                ${escapeHtml(exam.code)}
+              </span>
+              <span class="text-[11px] font-mono ${readyCount === 2 ? 'text-emerald-400' : 'text-slate-400'}">
+                ${readyCount} / 2 evidencias listas
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-bold text-white">${escapeHtml(exam.title)}</h3>
+              <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(exam.description)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${renderExamCaptureSubSlot(exam)}
+            ${renderExamDocumentSubSlot(exam)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllSections() {
+      updateCounters();
+
+      axesContainer.innerHTML = AXES_META.map(axis => {
+        const pal = getAccentClasses(axis.accent);
+        const presReady = getResourceInfo(getSlotKey(axis.id, 'presentation'), '').hasResource;
+        const actReady = getResourceInfo(getSlotKey(axis.id, 'activities'), '').hasResource;
+        const completedCount = (presReady ? 1 : 0) + (actReady ? 1 : 0);
+
+        const highlightsHtml = (axis.highlights || []).map(item => `
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full ${pal.dot} mt-2 shrink-0"></span>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `).join('');
+
+        return `
+          <section id="${escapeHtml(axis.id)}" class="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800/90 ${pal.border} transition-colors scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-800/80">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold border ${pal.badge}">
+                    ${escapeHtml(axis.code)}
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">
+                    ${completedCount} / 2 recursos listos
+                  </span>
+                </div>
+                <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+                  ${escapeHtml(axis.title)}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400">
+                  ${escapeHtml(axis.subtitle)}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-8 space-y-3">
+                <h3 class="text-xs font-mono uppercase tracking-wider ${pal.text}">
+                  Introducción del Eje
+                </h3>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  ${escapeHtml(axis.intro)}
+                </p>
+              </div>
+
+              <div class="lg:col-span-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 space-y-2.5">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  Puntos Clave del Eje
+                </h4>
+                <ul class="space-y-2">
+                  ${highlightsHtml}
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-7 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-slate-300">
+                  Recursos del Eje (Carpeta ./Archivos/)
+                </h3>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">
+                  Clic en el recurso para abrir el visor o usar Abrir enlace
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${renderAxisSlotCard(axis, 'presentation')}
+                ${renderAxisSlotCard(axis, 'activities')}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      examsContainer.innerHTML = EXAMS_META.map(exam => renderExamCard(exam)).join('');
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.open-slot-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const slotId = btn.getAttribute('data-open-slot');
+          if (slotId) await openViewerForSlot(slotId);
+        });
+      });
+
+      document.querySelectorAll('.temp-file-input').forEach(input => {
+        input.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          const slotId = input.getAttribute('data-slot-id');
+          e.target.value = '';
+          if (file && slotId) {
+            if (temporarySessionFiles[slotId] && temporarySessionFiles[slotId].objectUrl) {
+              URL.revokeObjectURL(temporarySessionFiles[slotId].objectUrl);
+            }
+            temporarySessionFiles[slotId] = {
+              file,
+              objectUrl: URL.createObjectURL(file)
+            };
+            renderAllSections();
+            showToast(`Archivo local "${file.name}" cargado para vista previa.`);
+            await openViewerForSlot(slotId);
+          }
+        });
+      });
+    }
+
+    function cleanupViewer() {
+      if (currentViewerState && Array.isArray(currentViewerState.cleanupUrls)) {
+        for (const u of currentViewerState.cleanupUrls) URL.revokeObjectURL(u);
+      }
+      currentViewerState = null;
+      pdfToolbar.classList.add('hidden');
+      pdfToolbar.classList.remove('flex');
+    }
+
+    function setViewerTab(tabName) {
+      activeViewerTab = tabName;
+      if (tabName === 'preview') {
+        viewerPreviewPanel.classList.remove('hidden');
+        viewerDetailsPanel.classList.add('hidden');
+        tabPreviewBtn.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-950 text-cyan-300 border-t border-x border-slate-700/80';
+        tabDetailsBtn.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-colors';
+      } else {
+        viewerPreviewPanel.classList.add('hidden');
+        viewerDetailsPanel.classList.remove('hidden');
+        tabDetailsBtn.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-slate-950 text-cyan-300 border-t border-x border-slate-700/80';
+        tabPreviewBtn.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-colors';
+      }
+    }
+
+    function decodeXmlEntities(str) {
+      return String(str || '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'");
+    }
+
+    async function extractPptxSlidesFromBuffer(arrayBuffer) {
+      if (!window.JSZip) return [];
+      const zip = await window.JSZip.loadAsync(arrayBuffer);
+      const slideEntries = Object.keys(zip.files)
+        .filter(path => /^ppt\/slides\/slide\d+\.xml$/i.test(path))
+        .sort((a, b) => {
+          const na = parseInt((a.match(/slide(\d+)\.xml/i) || [0, 0])[1], 10);
+          const nb = parseInt((b.match(/slide(\d+)\.xml/i) || [0, 0])[1], 10);
+          return na - nb;
+        });
+
+      const slides = [];
+      for (let i = 0; i < slideEntries.length; i++) {
+        const xmlStr = await zip.files[slideEntries[i]].async('string');
+        const paragraphs = [];
+        const pMatches = xmlStr.match(/<a:p [^>]*>[\s\S]*?<\/a:p>/g) || [];
+        for (const p of pMatches) {
+          const texts = (p.match(/<a:t[^>]*>([\s\S]*?)<\/a:t>/g) || [])
+            .map(t => decodeXmlEntities(t.replace(/<a:t[^>]*>|<\/a:t>/g, '')));
+          const line = texts.join('').trim();
+          if (line) paragraphs.push(line);
+        }
+        slides.push({ number: i + 1, lines: paragraphs });
+      }
+      return slides;
+    }
+
+    async function extractDocxParagraphsFromBuffer(arrayBuffer) {
+      if (!window.JSZip) return [];
+      const zip = await window.JSZip.loadAsync(arrayBuffer);
+      const docFile = zip.file('word/document.xml');
+      if (!docFile) return [];
+      const xmlStr = await docFile.async('string');
+      const paras = [];
+      const pMatches = xmlStr.match(/<w:p [^>]*>[\s\S]*?<\/w:p>/g) || [];
+      for (const p of pMatches) {
+        const texts = (p.match(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g) || [])
+          .map(t => decodeXmlEntities(t.replace(/<w:t[^>]*>|<\/w:t>/g, '')));
+        const line = texts.join('').trim();
+        if (line) paras.push(line);
+      }
+      return paras;
+    }
+
+    async function renderPdfPage(pageNum) {
+      if (!currentViewerState || !currentViewerState.pdfDoc) return;
+      const pdfDoc = currentViewerState.pdfDoc;
+      const safePage = Math.max(1, Math.min(pageNum, pdfDoc.numPages));
+      currentViewerState.pdfPage = safePage;
+
+      pdfPageIndicator.textContent = `Pág. ${safePage} / ${pdfDoc.numPages}`;
+      pdfPrevBtn.disabled = safePage <= 1;
+      pdfNextBtn.disabled = safePage >= pdfDoc.numPages;
+
+      viewerPreviewPanel.innerHTML = `<div class="text-xs font-mono text-slate-400 py-10">Renderizando página ${safePage}...</div>`;
+
+      try {
+        const page = await pdfDoc.getPage(safePage);
+        const containerWidth = Math.max(280, Math.min(880, viewerPreviewPanel.clientWidth - 24));
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        const scale = containerWidth / unscaledViewport.width;
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.className = 'rounded-xl shadow-2xl border border-slate-800 bg-white max-w-full h-auto';
+
+        const ctx = canvas.getContext('2d');
+        viewerPreviewPanel.innerHTML = '';
+        viewerPreviewPanel.appendChild(canvas);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+      } catch (_) {
+        viewerPreviewPanel.innerHTML = `
+          <iframe src="${escapeHtml(currentViewerState.res.url)}" class="w-full h-[65vh] rounded-xl border border-slate-800 bg-white" title="Vista PDF"></iframe>
+        `;
+      }
+    }
+
+    function getParentAndSlotLabels(slotId) {
+      const [parentId, slot] = slotId.split('__');
+      const axis = AXES_META.find(a => a.id === parentId);
+      const exam = EXAMS_META.find(e => e.id === parentId);
+
+      const parentLabel = axis
+        ? `${axis.code} · ${axis.title}`
+        : exam
+          ? `${exam.code} · ${exam.title}`
+          : parentId;
+
+      const slotLabel =
+        slot === 'presentation'
+          ? 'Presentación'
+          : slot === 'activities'
+            ? 'Actividades desarrolladas'
+            : slot === 'capture'
+              ? 'Captura'
+              : slot === 'exam_doc'
+                ? 'Documento'
+                : 'Recurso';
+
+      return { parentId, slot, parentLabel, slotLabel };
+    }
+
+    async function openViewerForSlot(slotId) {
+      const { parentLabel, slotLabel } = getParentAndSlotLabels(slotId);
+      const res = getResourceInfo(slotId, slotLabel);
+
+      if (!res.hasResource) {
+        showToast('Este espacio aún no tiene una URL configurada en FIXED_RESOURCE_LINKS.');
+        return;
+      }
+
+      cleanupViewer();
+      setViewerTab('preview');
+
+      currentViewerState = {
+        slotId,
+        res,
+        cleanupUrls: [],
+        pdfDoc: null,
+        pdfPage: 1,
+        pdfTotal: 1
+      };
+
+      viewerAxisBadge.textContent = parentLabel;
+      viewerSlotBadge.textContent = slotLabel;
+      viewerMetaBadge.textContent = res.sourceType === 'local_file'
+        ? `Archivo local · ${formatBytes(res.size)}`
+        : `Enlace directo · ${res.url}`;
+      viewerModalTitle.textContent = res.name;
+      viewerExternalLink.href = res.url;
+
+      viewerDetailsPanel.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl bg-slate-900/90 border border-slate-800 p-4 text-xs">
+          <div>
+            <span class="text-slate-400 block font-mono">Sección</span>
+            <span class="text-white font-semibold">${escapeHtml(parentLabel)}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block font-mono">Apartado</span>
+            <span class="text-white font-semibold">${escapeHtml(slotLabel)}</span>
+          </div>
+          <div class="sm:col-span-2">
+            <span class="text-slate-400 block font-mono">Ruta configurada</span>
+            <span class="text-cyan-300 font-mono break-all">${escapeHtml(res.url)}</span>
+          </div>
+        </div>
+      `;
+
+      viewerModal.classList.remove('hidden');
+      viewerModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      const targetLower = (res.fileName || res.url || '').toLowerCase();
+      const isPdf = res.type === 'application/pdf' || /\.pdf(\?.*)?$/i.test(targetLower);
+      const isImg = isImageUrlOrFile(res);
+      const isPptx = /\.pptx(\?.*)?$/i.test(targetLower);
+      const isDocx = /\.docx(\?.*)?$/i.test(targetLower);
+      const isTxt = /\.(txt|md|markdown|csv|json|xml|html|css|js|sql|log)(\?.*)?$/i.test(targetLower);
+
+      if (isImg) {
+        viewerPreviewPanel.innerHTML = `
+          <img src="${escapeHtml(res.url)}" alt="${escapeHtml(res.name)}" class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain border border-slate-800 shadow-2xl" />
+        `;
+        return;
+      }
+
+      if (isPdf && window.pdfjsLib) {
+        viewerPreviewPanel.innerHTML = `<div class="text-xs font-mono text-slate-400 py-10">Cargando documento PDF...</div>`;
+        try {
+          const pdfDoc = await window.pdfjsLib.getDocument(res.url).promise;
+          currentViewerState.pdfDoc = pdfDoc;
+          currentViewerState.pdfTotal = pdfDoc.numPages;
+          currentViewerState.pdfPage = 1;
+          pdfToolbar.classList.remove('hidden');
+          pdfToolbar.classList.add('flex');
+          await renderPdfPage(1);
+          return;
+        } catch (_) {}
+      }
+
+      if (isPptx && window.JSZip) {
+        try {
+          const resp = await fetch(res.url);
+          if (resp.ok) {
+            const buf = await resp.arrayBuffer();
+            const slides = await extractPptxSlidesFromBuffer(buf);
+            if (slides.length) {
+              const slidesHtml = slides.map(s => `
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-3">
+                  <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="text-xs font-mono font-semibold text-cyan-300">DIAPOSITIVA ${s.number}</span>
+                    <span class="text-[11px] font-mono text-slate-500">Vista directa .pptx</span>
+                  </div>
+                  <div class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${
+                      s.lines.length
+                        ? s.lines.map((line, idx) => `<p class="${idx === 0 ? 'text-base sm:text-lg font-bold text-white' : 'text-slate-300'}">${escapeHtml(line)}</p>`).join('')
+                        : '<p class="text-slate-500 italic">Diapositiva sin texto detectado.</p>'
+                    }
+                  </div>
+                </div>
+              `).join('');
+              viewerPreviewPanel.innerHTML = `
+                <div class="w-full max-w-4xl space-y-4">
+                  <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span>${slides.length} diapositivas extraídas</span>
+                    <span>${escapeHtml(res.name)}</span>
+                  </div>
+                  ${slidesHtml}
+                </div>
+              `;
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (isDocx && window.JSZip) {
+        try {
+          const resp = await fetch(res.url);
+          if (resp.ok) {
+            const buf = await resp.arrayBuffer();
+            const paras = await extractDocxParagraphsFromBuffer(buf);
+            if (paras.length) {
+              viewerPreviewPanel.innerHTML = `
+                <div class="w-full max-w-4xl rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3 text-left">
+                  <div class="text-xs font-mono text-emerald-300 border-b border-slate-800 pb-2">Vista directa de documento (.docx)</div>
+                  <div class="space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${paras.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+                  </div>
+                </div>
+              `;
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (isTxt) {
+        try {
+          const resp = await fetch(res.url);
+          if (resp.ok) {
+            const text = await resp.text();
+            viewerPreviewPanel.innerHTML = `
+              <pre class="w-full max-h-[65vh] overflow-auto p-5 rounded-2xl bg-slate-900 border border-slate-800 text-xs sm:text-sm font-mono text-slate-100 whitespace-pre-wrap leading-relaxed">${escapeHtml(text)}</pre>
+            `;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      viewerPreviewPanel.innerHTML = `
+        <div class="max-w-xl w-full rounded-2xl bg-slate-900/95 border border-slate-800 p-6 sm:p-8 text-center space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center font-mono font-bold text-cyan-300 text-sm">
+            DOC
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-lg font-bold text-white break-all">${escapeHtml(res.name)}</h4>
+            <p class="text-xs font-mono text-slate-400 break-all">${escapeHtml(res.url)}</p>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Puedes abrir este recurso directamente en una pestaña nueva usando el botón <strong class="text-cyan-300">Abrir enlace en pestaña nueva</strong>.
+          </p>
+        </div>
+      `;
+    }
+
+    function closeDocumentViewer() {
+      cleanupViewer();
+      viewerModal.classList.add('hidden');
+      viewerModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    tabPreviewBtn.addEventListener('click', () => setViewerTab('preview'));
+    tabDetailsBtn.addEventListener('click', () => setViewerTab('details'));
+
+    pdfPrevBtn.addEventListener('click', async () => {
+      if (currentViewerState && currentViewerState.pdfPage > 1) {
+        await renderPdfPage(currentViewerState.pdfPage - 1);
+      }
+    });
+
+    pdfNextBtn.addEventListener('click', async () => {
+      if (currentViewerState && currentViewerState.pdfPage < currentViewerState.pdfTotal) {
+        await renderPdfPage(currentViewerState.pdfPage + 1);
+      }
+    });
+
+    viewerReplaceInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file || !currentViewerState) return;
+      const slotId = currentViewerState.slotId;
+      if (temporarySessionFiles[slotId] && temporarySessionFiles[slotId].objectUrl) {
+        URL.revokeObjectURL(temporarySessionFiles[slotId].objectUrl);
+      }
+      temporarySessionFiles[slotId] = {
+        file,
+        objectUrl: URL.createObjectURL(file)
+      };
+      renderAllSections();
+      await openViewerForSlot(slotId);
+    });
+
+    document.getElementById('close-viewer-btn').addEventListener('click', closeDocumentViewer);
+    document.getElementById('viewer-close-footer-btn').addEventListener('click', closeDocumentViewer);
+    viewerModal.addEventListener('click', (e) => {
+      if (e.target === viewerModal) closeDocumentViewer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !viewerModal.classList.contains('hidden')) {
+        closeDocumentViewer();
+      }
+    });
+
+    renderAllSections();
+  </script>
+</body>
+</html>
